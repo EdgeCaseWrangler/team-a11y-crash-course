@@ -1,0 +1,9 @@
+This project includes fonts that are not covered by the MIT License in LICENSE.
+Each is licensed under the SIL Open Font License, Version 1.1:
+
+- Atkinson Hyperlegible, Copyright 2020 Braille Institute of America, Inc. (fonts/OFL-atkinson-hyperlegible.txt)
+- Lexend, Copyright 2019 The Lexend Project Authors (fonts/OFL-lexend.txt)
+- IBM Plex Mono, Copyright 2017 IBM Corp. (fonts/OFL-ibm-plex-mono.txt)
+
+The font files were taken from the Fontsource packages (@fontsource/atkinson-hyperlegible 5.3.1,
+@fontsource/lexend 5.3.1, @fontsource/ibm-plex-mono 5.3.2).
