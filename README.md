@@ -17,7 +17,11 @@ Along the way there are quizzes, flashcards, a bug hunt on a practice page, and 
 
 ## Why I Built It
 
-<mark class="ph">In your words: who it was for, what problem it solved, and what you learned building it.</mark>
+When my team started rebuilding our software with Claude, I saw a chance to fix something people had been asking for for years: accessibility. Several of us had pushed for even basic accessibility options for a long time, so I made the case for building it in from the ground up instead of bolting it on later. After some pushback, the team and our principal dev agreed.
+
+There was one catch: I didn't know much about how to actually test for accessibility. So I built this course to teach myself, from specific, publicly available sources on best practices. My Claude setup shows its sources and has guardrails against made-up answers, though it still slips now and then, the way any collaborator does.
+
+When I demoed it for my team, everyone asked for a copy. So I built this version for every department across the company. Pick your role in **Your setup**, and the course reshapes its examples around your job: where accessibility fits into your day-to-day work, and how to actually think it through. It starts at Explain Like I'm Five and builds up from there, like Lego blocks clicking together, because that's how I learn best.
 
 ## How to Run It
 
