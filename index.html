@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A free, self-paced accessibility crash course with a learning path tailored to your role: developer, QA, design, or product and support.">
+<meta name="author" content="The Edge Case Wrangler">
 <title>Team A11y Crash Course</title>
 <style>
 /* Fonts are stored with the course (SIL Open Font License, see fonts/), so the page asks no other site for anything. */
@@ -32,6 +33,7 @@
   --m1: #B4235A; --m2: #A44A0B; --m3: #7D6200; --m4: #276C2C; --m5: #0B7372; --m6: #2B5DB8; --m7: #6A3FB5;
   --m1-soft: #FFD6E4; --m2-soft: #FFE0C8; --m3-soft: #FFF0B3; --m4-soft: #D5F2D0; --m5-soft: #C8F0EC; --m6-soft: #D3E2FF; --m7-soft: #E6DAFF;
   --focus: #4535C8;
+  --control-border: #7C82A8;
   --code-bg: #1B1E35;
   --code-fg: #E7E9F3;
   /* Storybook map */
@@ -51,7 +53,7 @@
     --accent: #B7AEFF; --on-accent: #10122A; --ok: #7FD394; --ok-tint: #1C3324; --bad: #FF8F85; --bad-tint: #3A1E1D;
     --m1: #FF9EC0; --m2: #FFB98A; --m3: #F5D76E; --m4: #93DB8F; --m5: #6FD9D2; --m6: #9DBCFF; --m7: #C9A8FF;
     --m1-soft: #4A2638; --m2-soft: #4A3324; --m3-soft: #45401F; --m4-soft: #24402A; --m5-soft: #1E4240; --m6-soft: #24345A; --m7-soft: #382A57;
-    --focus: #D4CEFF; --code-bg: #0A0C1E; --code-fg: #E7E9F3;
+    --focus: #D4CEFF; --code-bg: #0A0C1E; --code-fg: #E7E9F3; --control-border: #7076A8;
     --sky: #171B3D; --cloud: #2B3062; --star: #FFE18A; --moon: #FFF0B5; --water: #22436B;
     --tree: #3E7A55; --tree-hi: #5E9E70; --trunk: #7A5E48; --tie: #3E4475;
     --train: #9D93FF; --train-dark: #5546C9; --wheel: #E8E6FF; --steam: #D9DCF5;
@@ -64,7 +66,7 @@
   --accent: #B7AEFF; --on-accent: #10122A; --ok: #7FD394; --ok-tint: #1C3324; --bad: #FF8F85; --bad-tint: #3A1E1D;
   --m1: #FF9EC0; --m2: #FFB98A; --m3: #F5D76E; --m4: #93DB8F; --m5: #6FD9D2; --m6: #9DBCFF; --m7: #C9A8FF;
   --m1-soft: #4A2638; --m2-soft: #4A3324; --m3-soft: #45401F; --m4-soft: #24402A; --m5-soft: #1E4240; --m6-soft: #24345A; --m7-soft: #382A57;
-  --focus: #D4CEFF; --code-bg: #0A0C1E; --code-fg: #E7E9F3;
+  --focus: #D4CEFF; --code-bg: #0A0C1E; --code-fg: #E7E9F3; --control-border: #7076A8;
   --sky: #171B3D; --cloud: #2B3062; --star: #FFE18A; --moon: #FFF0B5; --water: #22436B;
   --tree: #3E7A55; --tree-hi: #5E9E70; --trunk: #7A5E48; --tie: #3E4475;
   --train: #9D93FF; --train-dark: #5546C9; --wheel: #E8E6FF; --steam: #D9DCF5;
@@ -102,7 +104,7 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--sunk)
 
 /* Top bar */
 .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 20px 8px; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
 .brand svg { flex: none; }
 .topnav { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -116,7 +118,7 @@ code { font-family: var(--font-mono); font-size: 0.92em; background: var(--sunk)
 .btn:hover { background: var(--sunk); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { filter: brightness(1.08); }
-.btn.quiet { border-color: var(--rule); }
+.btn.quiet { border-color: var(--control-border); }
 .btn[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -135,7 +137,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 /* Energy filter */
 .energy { display: grid; gap: 10px; margin-top: 28px; }
 .energy-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip-btn { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--rule); background: var(--surface); color: var(--fg); font: 700 0.92rem var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.chip-btn { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--control-border); background: var(--surface); color: var(--fg); font: 700 0.92rem var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .chip-btn[aria-pressed="true"] { border-color: var(--fg); background: var(--fg); color: var(--bg); }
 .hint { font-size: 0.95rem; color: var(--muted); }
 
@@ -186,6 +188,8 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 
 /* Bars (WebAIM top errors) */
 .bars { display: grid; gap: 10px; }
+.block ul.bars { list-style: none; padding-left: 0; gap: 10px; }
+.block li.bar { max-width: none; }
 .bar { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr 3.5rem; gap: 10px; align-items: center; font-size: 0.95rem; }
 .bar .track { height: 14px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
 .bar .fill { height: 100%; border-radius: 999px; background: var(--c); }
@@ -207,7 +211,7 @@ figure svg { width: 100%; height: auto; display: block; }
 figcaption { font-size: 0.95rem; color: var(--muted); }
 .fig-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .fig-bar .eyebrow { color: var(--c); }
-.anim-toggle { min-height: 40px; padding: 6px 14px; font-size: 0.88rem; }
+.anim-toggle { min-height: 44px; padding: 6px 14px; font-size: 0.88rem; }
 .anim.is-paused * { animation-play-state: paused !important; }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
 .motion-paused .stamp.fresh { animation: none; }
@@ -290,7 +294,7 @@ figcaption { font-size: 0.95rem; color: var(--muted); }
 .quiz { display: grid; gap: 16px; }
 .q { border: 1.5px solid var(--rule); border-radius: var(--radius); background: var(--surface); padding: 14px 16px 16px; margin: 0; display: grid; gap: 10px; min-width: 0; }
 .q legend { font-weight: 700; font-size: 1.02rem; padding: 0 6px; margin-left: -6px; max-width: 100%; }
-.opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--rule); cursor: pointer; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--control-border); cursor: pointer; }
 .opt:hover { background: var(--sunk); }
 .opt input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
 .opt.is-right { border-color: var(--ok); background: var(--ok-tint); }
@@ -444,6 +448,7 @@ ol.ticket-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-te
 /* ---------- Ask Sparks ---------- */
 .ask-hero { display: flex; align-items: center; gap: 14px; }
 .sparks-face.big { width: 76px; height: 76px; }
+.ask-packed { width: 100%; min-height: 8rem; padding: 10px 12px; border: 2px solid var(--muted); border-radius: 10px; background: var(--bg); color: var(--fg); font: 0.86rem/1.5 var(--font-mono); resize: vertical; }
 .ask-off { padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1.5px solid var(--rule); border-left: 6px solid var(--accent); max-width: 65ch; margin-top: 12px; }
 .ask-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 16px 0; }
 .ask-form .field { display: grid; gap: 6px; min-width: 0; }
@@ -593,7 +598,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 16px; }
 .match-h { font-size: 1.1rem; margin-bottom: 8px; }
 ul.match-col { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.match-btn { width: 100%; min-height: 44px; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--rule); background: var(--surface); color: var(--fg); font: 1rem/1.4 var(--font-body); cursor: pointer; }
+.match-btn { width: 100%; min-height: 44px; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--control-border); background: var(--surface); color: var(--fg); font: 1rem/1.4 var(--font-body); cursor: pointer; }
 .match-btn.term { font-family: var(--font-display); font-weight: 500; }
 .match-btn:hover { border-color: var(--accent); }
 .match-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--sunk); box-shadow: inset 0 0 0 2px var(--accent); }
@@ -974,7 +979,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1.5px solid var(--rule
         <li style="--c: var(--m4)"><span class="stop done" aria-hidden="true"></span><div class="station"><span class="line">Jun 2018</span><p><strong>WCAG 2.1</strong> adds mobile, low vision, and reflow criteria.</p></div></li>
         <li style="--c: var(--m4)"><span class="stop done" aria-hidden="true"></span><div class="station"><span class="line">Oct 2023</span><p><strong>WCAG 2.2</strong> adds 9 criteria (focus, target size, cognitive). Current official version.</p></div></li>
         <li style="--c: var(--m4)"><span class="stop done" aria-hidden="true"></span><div class="station"><span class="line">Jun 28, 2025</span><p><strong>European Accessibility Act</strong> starts applying to many products and services sold in the EU.</p></div></li>
-        <li style="--c: var(--m4)"><span class="stop" aria-hidden="true"></span><div class="station"><span class="line">Mar 2026 · draft</span><p><strong>WCAG 3.0</strong> Working Draft updated. Not final, and no law requires it yet.</p></div></li>
+        <li style="--c: var(--m4)"><span class="stop" aria-hidden="true"></span><div class="station"><span class="line">Sep 2026 · draft</span><p><strong>WCAG 3.0</strong> Working Draft updated. Not final, and no law requires it yet.</p></div></li>
         <li style="--c: var(--m4)"><span class="stop" aria-hidden="true"></span><div class="station"><span class="line">Apr 26, 2027</span><p><strong>ADA Title II</strong> deadline for US state and local governments serving 50,000+ people (pushed back a year in April 2026). Smaller ones: April 26, 2028.</p></div></li>
       </ol>
       <p class="source">Sources: <a href="https://www.w3.org/TR/wcag-3.0/" target="_blank" rel="noopener noreferrer">W3C WCAG 3.0 Working Draft</a>, <a href="https://www.jdsupra.com/legalnews/doj-delays-ada-web-accessibility-7295347/" target="_blank" rel="noopener noreferrer">JD Supra on the DOJ interim rule</a>. This is general information, not legal advice.</p>
@@ -1009,14 +1014,15 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1.5px solid var(--rule
 
     <div class="block">
       <h2>Share of top 1 million home pages with each error</h2>
-      <div class="bars" role="list">
-        <div class="bar" role="listitem"><span>Low contrast text</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:83.9%"></span></span><span class="pct">83.9%</span></div>
-        <div class="bar" role="listitem"><span>Missing form labels</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:51%"></span></span><span class="pct">51.0%</span></div>
-        <div class="bar" role="listitem"><span>Empty links</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:46.3%"></span></span><span class="pct">46.3%</span></div>
-        <div class="bar" role="listitem"><span>Empty buttons</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:30.6%"></span></span><span class="pct">30.6%</span></div>
-        <div class="bar" role="listitem"><span>Missing page language</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:13.5%"></span></span><span class="pct">13.5%</span></div>
-      </div>
-      <p class="source">Source: <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener noreferrer">The WebAIM Million 2026</a>. Missing alt text is the sixth regular, too.</p>
+      <ul class="bars">
+        <li class="bar"><span>Low contrast text</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:83.9%"></span></span><span class="pct">83.9%</span></li>
+        <li class="bar"><span>Missing alt text</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:53.1%"></span></span><span class="pct">53.1%</span></li>
+        <li class="bar"><span>Missing form labels</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:51.0%"></span></span><span class="pct">51.0%</span></li>
+        <li class="bar"><span>Empty links</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:46.3%"></span></span><span class="pct">46.3%</span></li>
+        <li class="bar"><span>Empty buttons</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:30.6%"></span></span><span class="pct">30.6%</span></li>
+        <li class="bar"><span>Missing page language</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:13.5%"></span></span><span class="pct">13.5%</span></li>
+      </ul>
+      <p class="source">Source: <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener noreferrer">The WebAIM Million 2026</a>. These six have topped the list for seven years straight.</p>
     </div>
 
     <div class="block">
@@ -1414,13 +1420,13 @@ const results = await new AxeBuilder({ page })
     <div class="hero">
       <p class="eyebrow">Bonus stop · Practice · 5 min</p>
       <h1 id="h-report" tabindex="-1">Write it up</h1>
-      <p class="lede">Turn an accessibility bug into a report developers can act on, in the same template QA uses in Asana. Start from one of the six common bugs, or from a blank report.</p>
+      <p class="lede">Turn an accessibility bug into a report developers can act on, in a classic QA bug template. Start from one of the six common bugs, or from a blank report.</p>
     </div>
     <form id="rep-form" class="rep-form" novalidate>
       <div class="field"><label for="rep-type">Start from</label><select id="rep-type"></select></div>
       <div class="field"><label for="rep-title">Task title</label><input type="text" id="rep-title" maxlength="160"></div>
       <div class="rep-grid">
-        <div class="field"><label for="rep-core">App version</label><input type="text" id="rep-core" maxlength="80"></div>
+        <div class="field"><label for="rep-app">App version</label><input type="text" id="rep-app" maxlength="80"></div>
         <div class="field"><label for="rep-os">OS</label><input type="text" id="rep-os" maxlength="80" aria-describedby="rep-os-hint"><p class="hint" id="rep-os-hint">For example: Windows 11 23H2</p></div>
         <div class="field"><label for="rep-device">Device + Firmware</label><input type="text" id="rep-device" maxlength="120"></div>
       </div>
@@ -1447,6 +1453,7 @@ const results = await new AxeBuilder({ page })
     </div>
     <div class="ask-warn" role="note" aria-labelledby="ask-warn-h">
       <p><strong id="ask-warn-h">This is an experiment.</strong> Sparks is Claude in a conductor’s cap. She’s usually helpful, but she can be wrong or out of date, especially about laws, dates, and the exact wording of WCAG. If there’s any doubt, check the source before you act on an answer or put it in a bug report.</p>
+      <p>Live answers run on your own Claude account and count toward your usage. Claude asks your permission the first time you ask.</p>
       <p>Sources to check: <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2 Quick Reference</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/" target="_blank" rel="noopener noreferrer">Understanding WCAG 2.2</a> · the links inside each station</p>
     </div>
     <p class="ask-off" id="ask-off" hidden></p>
@@ -1483,7 +1490,7 @@ const results = await new AxeBuilder({ page })
     </form>
     <button type="button" class="jump-answer" id="ask-jump" hidden><span aria-hidden="true">↓</span> Jump to Sparks’s answer</button>
     <p class="visually-hidden" id="ask-live" role="status" aria-live="polite"></p>
-    <p class="hint ask-fine">Answers use your own Claude account. Nothing you ask is saved or shared with anyone else on this page.</p>
+    <p class="hint ask-fine">This page doesn’t save your questions. When Sparks packs a question, nothing leaves this page until you paste it somewhere yourself.</p>
   </section>
 
   <p class="visually-hidden" id="announcer" role="status" aria-live="polite"></p>
@@ -1689,7 +1696,7 @@ const results = await new AxeBuilder({ page })
     ['m3', '2.5.3 Label in Name', 'A control’s accessible name must include its visible label text, so voice commands work.'],
     ['m4', 'WCAG', 'Web Content Accessibility Guidelines from the W3C. Version 2.2 (Oct 2023) is current.'],
     ['m4', 'Levels A, AA, AAA', 'A is the minimum, AA is the usual legal target, AAA is extra and not expected site-wide.'],
-    ['m4', 'WCAG 3.0 status', 'Still a W3C Working Draft (latest March 2026). Laws still point to WCAG 2.x.'],
+    ['m4', 'WCAG 3.0 status', 'Still a W3C Working Draft (latest September 2026). Laws still point to WCAG 2.x.'],
     ['m4', 'ADA Title II deadline', 'US state and local governments: April 26, 2027 for 50,000+ people, April 26, 2028 for smaller ones. Standard: WCAG 2.1 AA.'],
     ['m4', 'European Accessibility Act', 'Applies from June 28, 2025 to many digital products and services sold in the EU.'],
     ['m5', '1.4.3 Contrast (Minimum)', 'Text needs 4.5 : 1 against its background. Large text needs 3 : 1.'],
@@ -2074,7 +2081,7 @@ const results = await new AxeBuilder({ page })
   }
   function cloudOff(why) {
     cloud.ok = false;
-    cloud.why = why || 'Open this page from its claude.ai link while signed in to sync across devices and see the team board. For now, progress saves in this browser.';
+    cloud.why = why || 'The team board works when this course runs inside Claude for a team. Here, your progress saves in this browser.';
     showSyncNote(); renderTeam(); renderSetup();
   }
   function mergeRemote(r) {
@@ -2582,10 +2589,42 @@ const results = await new AxeBuilder({ page })
     var fol = document.getElementById('ask-follow'); if (fol) fol.hidden = true;
     document.querySelectorAll('#ask-suggest button').forEach(function (b) { b.disabled = true; });
   }
-  var ASK_NEEDS_CLAUDE = 'Ask Sparks works when you open this page from its claude.ai link while signed in to Claude.';
+  // Outside Claude (like on the public website) there is no window.claude runtime.
+  // Sparks then "packs" the question with her conductor notes so it can be pasted
+  // into any Claude chat. Inside Claude, with the "sample" capability, live answers switch on by themselves.
+  var askOffline = false;
+  var ASK_OFFLINE_NOTE = 'Sparks can’t answer live on this page, but she’ll pack your question with her conductor notes so you can paste it into Claude.';
+  function goOffline() {
+    askOffline = true;
+    askOffNote.textContent = ASK_OFFLINE_NOTE; askOffNote.hidden = false;
+    askGo.textContent = 'Pack my question';
+    var hint = document.getElementById('ask-hint'); if (hint) hint.textContent = 'Press Pack my question, or Ctrl + Enter (Command + Enter on a Mac).';
+  }
   var askReady = (window.claude && typeof window.claude.use === 'function')
-    ? window.claude.use('sample').then(function (s) { askSample = s; if (!s) askOff(ASK_NEEDS_CLAUDE); return s; }, function () { askOff(ASK_NEEDS_CLAUDE); return null; })
-    : Promise.resolve(null).then(function () { askOff(ASK_NEEDS_CLAUDE); return null; });
+    ? Promise.resolve().then(function () { return window.claude.use('sample'); }).then(function (s) { askSample = s || null; if (!s) goOffline(); return s; }, function () { goOffline(); return null; })
+    : Promise.resolve(null).then(function () { goOffline(); return null; });
+  function askOfflineHandoff(q) {
+    var packed = askRules().replace('The learner’s questions follow.', 'The learner’s question:') + '\n\n' + q;
+    var bubble = h('div', { class: 'bubble-a' });
+    var face = h('span', { class: 'sparks-face', 'aria-hidden': 'true' }); face.innerHTML = faceSVG(36); // static SVG from constants
+    var youLi = h('li', { class: 'from-you' }, h('span', { class: 'visually-hidden', text: 'You asked: ' }), q);
+    var sparksLi = h('li', { class: 'from-sparks' }, face, h('div', null, h('span', { class: 'visually-hidden', text: 'Sparks answered: ' }), bubble));
+    var ta = h('textarea', { class: 'ask-packed', rows: '8', readonly: true, 'aria-label': 'Your packed question for Claude' }); ta.value = packed;
+    var st = h('p', { class: 'ask-note', role: 'status' });
+    var copyBtn = h('button', { type: 'button', class: 'btn primary', text: 'Copy packed question', onclick: function () {
+      function blocked() { ta.focus(); ta.select(); st.textContent = 'Copying was blocked. The text is selected: press Ctrl + C (Command + C on a Mac).'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(packed).then(function () { st.textContent = '✓ Copied. Paste it into a new Claude chat.'; }, blocked);
+      else blocked();
+    } });
+    bubble.append(
+      h('p', { text: 'I can’t answer live on this page, so I packed your question with my conductor notes. Copy it, paste it into a Claude chat, and I’ll meet you there.' }),
+      ta, h('div', { class: 'form-actions' }, copyBtn), st,
+      h('p', { class: 'ask-check' }, 'Double-check any answer against the source: ', h('a', { href: 'https://www.w3.org/WAI/WCAG22/quickref/', target: '_blank', rel: 'noopener noreferrer', text: 'WCAG 2.2 Quick Reference' }), '.'));
+    askThread.append(youLi, sparksLi);
+    showThread(youLi, sparksLi, bubble);
+    setAskBusy(false);
+    askLive.textContent = 'Your question is packed. The copy button is below your question.';
+  }
   function renderSuggest() {
     var box = document.getElementById('ask-suggest'); box.textContent = '';
     (ASK_SUGGEST[askAbout.value] || ASK_SUGGEST.all).forEach(function (q) {
@@ -2651,7 +2690,7 @@ const results = await new AxeBuilder({ page })
     askStop.hidden = !b;
     askReset.hidden = b || !askThread.children.length;
     var follow = document.getElementById('ask-follow');
-    follow.hidden = !askThread.children.length || !!askOffReason;
+    follow.hidden = !askThread.children.length || !!askOffReason || askOffline;
     document.getElementById('ask-fgo').disabled = b;
     document.getElementById('ask-fstop').hidden = !b;
     document.getElementById('ask-freset').hidden = b;
@@ -2671,7 +2710,7 @@ const results = await new AxeBuilder({ page })
     if (askBusy) return;
     var undoNote = document.getElementById('ask-undo'); if (undoNote) undoNote.remove();
     await askReady;
-    if (!askSample) return;
+    if (!askSample) { if (askOffline) askOfflineHandoff(q); return; }
     var bubble = h('div', { class: 'bubble-a' }, h('p', { class: 'thinking', text: 'Sparks is thinking…' }));
     var face = h('span', { class: 'sparks-face', 'aria-hidden': 'true' }); face.innerHTML = faceSVG(36);
     var youLi = h('li', { class: 'from-you' }, h('span', { class: 'visually-hidden', text: 'You asked: ' }), q);
@@ -2933,7 +2972,7 @@ const results = await new AxeBuilder({ page })
       expected: 'A clearly visible focus indicator, like a 3px outline, appears on the button.' },
     blank: { label: 'Blank report (my own bug)', title: '[A11y] ', pour: '', wcag: '', desc: '', steps: [], actual: '', expected: '' }
   };
-  var REP_FIELDS = [['title', 'Task title'], ['core', 'App version'], ['os', 'OS'], ['device', 'Device + Firmware'], ['desc', 'Description'], ['steps', 'Steps'], ['actual', 'Actual'], ['expected', 'Expected']];
+  var REP_FIELDS = [['title', 'Task title'], ['app', 'App version'], ['os', 'OS'], ['device', 'Device + Firmware'], ['desc', 'Description'], ['steps', 'Steps'], ['actual', 'Actual'], ['expected', 'Expected']];
   var REP_KEY = KEY + '.report';
   var repType = document.getElementById('rep-type');
   Object.keys(REPORT_TYPES).forEach(function (k) { repType.append(h('option', { value: k, text: REPORT_TYPES[k].label })); });
@@ -2942,7 +2981,7 @@ const results = await new AxeBuilder({ page })
     var t = REPORT_TYPES[type] || REPORT_TYPES.blank;
     repType.value = REPORT_TYPES[type] ? type : 'blank';
     repEl('title').value = t.title;
-    repEl('core').value = 'N/A (web page)';
+    repEl('app').value = 'N/A (web page)';
     repEl('device').value = 'N/A (web page)';
     repEl('desc').value = t.desc + (t.pour ? '\n\nBreaks: ' + t.pour + '. WCAG ' + t.wcag + '.' : '');
     repEl('steps').value = t.steps.join('\n');
@@ -2983,7 +3022,7 @@ const results = await new AxeBuilder({ page })
   function reportText() {
     var steps = repEl('steps').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
     return 'Title: ' + repEl('title').value.trim() + '\n' +
-      'App version: ' + repEl('core').value.trim() + '\n' +
+      'App version: ' + repEl('app').value.trim() + '\n' +
       'OS: ' + repEl('os').value.trim() + '\n' +
       'Device + Firmware: ' + repEl('device').value.trim() + '\n' +
       'Description: ' + repEl('desc').value.trim() + '\n' +
@@ -3019,7 +3058,7 @@ const results = await new AxeBuilder({ page })
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         wrap.hidden = true;
-        status.textContent = '✓ Copied. Paste it into a new Asana task.';
+        status.textContent = '✓ Copied. Paste it into a new ticket in your bug tracker.';
       }, showFallback);
     } else showFallback();
   });
@@ -3174,6 +3213,14 @@ const results = await new AxeBuilder({ page })
     first = false;
   }
   window.addEventListener('hashchange', route);
+  // The skip link jumps to the current view's heading instead of changing the
+  // hash (a "#main" hash would otherwise send the router back to the route map).
+  document.querySelector('.skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var view = document.querySelector('.view:not([hidden])');
+    var target = (view && view.querySelector('h1[tabindex="-1"]')) || document.getElementById('main');
+    target.focus();
+  });
   applyProfile();
   route();
   renderMeter();

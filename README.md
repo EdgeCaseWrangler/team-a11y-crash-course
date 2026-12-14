@@ -2,7 +2,7 @@
 
 A free, self-paced accessibility crash course with a learning path for your role.
 
-**[Try the course](https://edgecasewrangler.github.io/team-a11y-crash-course/)** <mark class="ph">(link works once this repo is public and published)</mark>
+**[Try the course](https://edgecasewrangler.github.io/team-a11y-crash-course/)**
 
 ## What It Is
 
@@ -27,7 +27,7 @@ When I demoed it for my team, everyone asked for a copy. So I built this version
 
 It's one web page with no build step. Open `index.html` in any browser, or visit the link above.
 
-Two extras only work when the page is opened from its claude.ai link while signed in to Claude: **Ask Sparks** (a helper that answers accessibility questions) and the **Team board** (shared progress). Everywhere else, progress saves in your own browser and those two features say they're off.
+Two extras work fully only when the page is opened from its claude.ai link while signed in to Claude: **Ask Sparks** (a helper that answers accessibility questions) and the **Team board** (shared progress). Everywhere else, progress saves in your own browser, the Team board says it's off, and Ask Sparks packs your question so you can copy it into any Claude chat.
 
 ## How It's Checked
 
