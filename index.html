@@ -334,6 +334,9 @@ figcaption { font-size: 0.95rem; color: var(--muted); }
 .notice { padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1.5px solid var(--rule); border-left: 6px solid var(--accent); display: grid; gap: 10px; justify-items: start; }
 .notice p { max-width: 65ch; }
 .setup-form { display: grid; gap: 22px; padding-block: 16px 0; }
+/* The hidden attribute must always win. Without this, any rule that sets display
+   (like .field below) quietly un-hides the element. */
+[hidden] { display: none !important; }
 .field { display: grid; gap: 6px; }
 .field label, .field .label { font-weight: 700; }
 .field input[type="text"] { width: min(100%, 22rem); min-height: 44px; padding: 8px 12px; border: 2px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--fg); font: 1rem var(--font-body); }
@@ -2084,6 +2087,20 @@ const results = await new AxeBuilder({ page })
     cloud.why = why || 'The team board works when this course runs inside Claude for a team. Here, your progress saves in this browser.';
     showSyncNote(); renderTeam(); renderSetup();
   }
+  // Outside Claude there's no shared team database, so the board runs as a sample:
+  // made-up teammates, plus you if you opt in. Nothing leaves this browser.
+  var SAMPLE_TEAM = [
+    { name: 'Garnet', role: 'qa', stations: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] },
+    { name: 'Quartz', role: 'dev', stations: ['m1', 'm2', 'm3', 'm5', 'm6'] },
+    { name: 'Topaz', role: 'design', stations: ['m1', 'm2', 'm5'] },
+    { name: 'Jade', role: 'other', stations: ['m1', 'm2'] }
+  ];
+  var SAMPLE_NOTE = 'Sample board: your teammates here are made up, and your spot saves only in this browser.';
+  function cloudSample() {
+    cloud.ok = false; cloud.sample = true;
+    cloud.why = 'Your progress saves in this browser. The team board here is a sample with made-up teammates.';
+    showSyncNote(); renderTeam(); renderSetup();
+  }
   function mergeRemote(r) {
     r = normalize(r);
     Object.keys(r.right).forEach(function (k) { state.right[k] = true; });
@@ -2110,7 +2127,7 @@ const results = await new AxeBuilder({ page })
   });
   var boardDocs = [], boardError = false;
   async function initCloud() {
-    if (!window.claude || typeof window.claude.use !== 'function') { cloudOff(); return; }
+    if (!window.claude || typeof window.claude.use !== 'function') { cloudSample(); return; }
     var db = null, user = null;
     try { db = await window.claude.use('db'); user = await window.claude.use('user'); } catch (e) {}
     if (!db || !user) { cloudOff(); return; }
@@ -2155,6 +2172,7 @@ const results = await new AxeBuilder({ page })
     var summary = document.getElementById('team-summary'), list = document.getElementById('team-list'), status = document.getElementById('team-status');
     if (!summary) return;
     var token = ++teamToken;
+    if (cloud.sample) { renderSampleTeam(summary, list, status); return; }
     var people = boardDocs.map(function (d) {
       var st = Array.isArray(d.data.stations) ? d.data.stations.filter(function (s) { return QUIZ[s]; }) : [];
       return { id: d.id, role: ROLES[d.data.role] ? d.data.role : '', stations: st, at: typeof d.data.updatedAt === 'string' ? d.data.updatedAt : '' };
@@ -2190,6 +2208,31 @@ const results = await new AxeBuilder({ page })
     });
   }
 
+  function renderSampleTeam(summary, list, status) {
+    var p = state.profile, meOn = !!(p.board && p.role);
+    var people = SAMPLE_TEAM.map(function (t) { return { name: t.name, role: t.role, stations: t.stations, me: false }; });
+    if (meOn) people.push({ name: (p.nick || 'You') + ' (you)', role: p.role, stations: doneStations(), me: true });
+    people.sort(function (a, b) { return b.stations.length - a.stations.length || (a.me ? -1 : b.me ? 1 : 0); });
+    summary.textContent = ''; list.textContent = ''; status.textContent = '';
+    MODS.forEach(function (m, i) {
+      var n = people.filter(function (x) { return x.stations.indexOf(m.id) !== -1; }).length;
+      summary.append(h('li', { style: '--c: var(--' + m.id + ')' }, h('b', { text: String(n) }), h('span', { text: 'Station ' + (i + 1) })));
+    });
+    status.append(h('p', { class: 'hint' }, SAMPLE_NOTE));
+    if (!meOn) status.append(h('p', { class: 'hint' }, 'You’re not on the board. ', h('a', { href: '#setup', text: 'Join from your setup' }), '.'));
+    people.forEach(function (x) {
+      var dots = h('span', { class: 'dots', 'aria-hidden': 'true' });
+      MODS.forEach(function (m) { dots.append(h('i', { class: x.stations.indexOf(m.id) !== -1 ? 'on' : '', style: '--c: var(--' + m.id + ')' })); });
+      var nums = MODS.map(function (m, i) { return x.stations.indexOf(m.id) !== -1 ? String(i + 1) : null; }).filter(Boolean);
+      list.append(h('li', { class: 'person' + (x.me ? ' me' : '') }, h('span'),
+        h('div', { class: 'person-main' },
+          h('div', { class: 'person-top' }, h('b', { text: x.name }), h('span', { text: ROLES[x.role] ? ROLES[x.role].label : 'Role not set' })),
+          h('span', { class: 'hint', text: x.stations.length + ' of 7 stations finished' }),
+          dots,
+          h('span', { class: 'visually-hidden', text: nums.length ? 'Finished stations ' + nums.join(', ') : 'No stations finished yet' }))));
+    });
+  }
+
   // ---------- Setup ----------
   var rolesBox = document.getElementById('setup-roles');
   ROLE_ORDER.forEach(function (k) {
@@ -2205,11 +2248,11 @@ const results = await new AxeBuilder({ page })
     nick.placeholder = cloud.meName || 'Your first name';
     ROLE_ORDER.forEach(function (k) { document.getElementById('setup-role-' + k).checked = p.role === k; });
     var board = document.getElementById('setup-board'), note = document.getElementById('setup-db-note');
-    var canBoard = cloud.ok && cloud.writable;
+    var canBoard = (cloud.ok && cloud.writable) || !!cloud.sample;
     board.checked = canBoard ? p.board : false;
     board.disabled = !canBoard;
-    note.textContent = canBoard ? '' : (cloud.why || 'Connecting to the team board…');
-    note.hidden = canBoard;
+    note.textContent = cloud.sample ? SAMPLE_NOTE : canBoard ? '' : (cloud.why || 'Connecting to the team board…');
+    note.hidden = !note.textContent;
   }
   // Setup saves the moment you change it, so what you see is always what the
   // rest of the page uses.
